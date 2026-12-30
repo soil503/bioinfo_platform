@@ -1,0 +1,26 @@
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 编辑器配置
+.vscode/
+.idea/
+*.swp
+
+# node 依赖（如果后面用到）
+node_modules/
+
+# 日志、临时文件
+*.log
+*.tmp
+*.bak
+
+# 生信大数据（不要上传测序、注释文件）
+*.fa
+*.fasta
+*.gff
+*.gff3
+*.vcf
+*.sam
+*.bam
+*.bed
