@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>生物信息数据分析平台 | 首页</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="index.html">🌿 BioInfo Platform</a>
+    <nav class="nav">
+      <a href="index.html" class="active">首页</a>
+      <a href="pages/file-process.html">文件比对</a>
+      <a href="pages/blast.html">序列比对</a>
+      <a href="pages/literature.html">文献检索</a>
+    </nav>
+  </div>
+</header>
+
+<!-- Banner 区域 -->
+<section class="hero">
+  <div class="container hero-content">
+    <!-- 把原来的 <h1> 换成下面这行 -->
+    <h1>生物信息数据分析平台 <span style="font-size: 0.5em; display: block; margin-top: 8px; font-family: Arial, sans-serif; letter-spacing: 2px; opacity: 0.8;">Bioinformatics Data Analysis Platform</span></h1>
+    <p>一站式处理本地文件差异、序列同源性比对分析与最新前沿文献检索</p>
+    <a href="pages/file-process.html" class="btn btn-hero">开始探索</a>
+  </div>
+</section>
+
+<!-- 核心功能入口 -->
+<main class="container page-main">
+  <h2 class="section-title">核心功能</h2>
+  
+  <div class="feature-grid">
+    <!-- 卡片 1 -->
+    <a href="pages/file-process.html" class="feature-card">
+      <div class="feature-icon">📁</div>
+      <h3>文件差异比对</h3>
+      <p>上传 FASTA、CSV、TSV 或 ID 列表，自动识别格式并快速找出两个文件中的独有与共有记录，支持一键导出结果。</p>
+      <span class="feature-link">进入工具 →</span>
+    </a>
+
+    <!-- 卡片 2 -->
+    <a href="pages/blast.html" class="feature-card">
+      <div class="feature-icon">🧬</div>
+      <h3>序列比对与同源性</h3>
+      <p>集成 makeblastdb 与 blastp 流程，支持自定义 E-value 等参数，在线建库比对，生成详细的同源性结果表格。</p>
+      <span class="feature-link">进入工具 →</span>
+    </a>
+
+    <!-- 卡片 3 -->
+    <a href="pages/literature.html" class="feature-card">
+      <div class="feature-icon">📚</div>
+      <h3>前沿文献检索</h3>
+      <p>一键检索 PubMed 最新学术论文，涵盖基因家族、Ks 分析、核型进化等领域，提供直达官方全文的链接。</p>
+      <span class="feature-link">进入工具 →</span>
+    </a>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>© 2026 生物信息数据分析平台 · 课程作业演示</p>
+    <p class="footer-note">图片来源：Unsplash / Pixabay（免费可商用）</p>
+  </div>
+</footer>
+
+</body>
+</html>

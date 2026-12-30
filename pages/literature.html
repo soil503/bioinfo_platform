@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>文献检索 | 生物信息数据分析平台</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="../index.html">🌿 BioInfo Platform</a>
+    <nav class="nav">
+      <a href="../index.html">首页</a>
+      <a href="file-process.html">文件比对</a>
+      <a href="blast.html">序列比对</a>
+      <a href="literature.html" class="active">文献检索</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container page-main">
+  <section class="page-intro">
+    <h1>植物基因组与进化文献检索</h1>
+    <p>输入关键词检索 PubMed 最新文献，结果展示标题、作者、期刊和年份，并提供 PubMed 页面与 PMC 免费全文链接。数据来自 NCBI 公开 API。</p>
+  </section>
+
+  <section class="info-card">
+    <h2>📖 使用说明</h2>
+    <ul>
+      <li><strong>关键词示例：</strong><code>gene family Ks plant</code>、<code>karyotype evolution plant genome</code>、<code>polyploidization wheat</code>。</li>
+      <li><strong>排序：</strong>默认按最新发表排序，可切换为相关度排序。</li>
+      <li><strong>链接：</strong>每篇文献提供 PubMed 官方页面；若该文献有 PMC 免费全文，额外显示“免费全文”按钮。</li>
+      <li><strong>限制：</strong>中文文献（知网）无公开 API，请通过学校图书馆访问。</li>
+    </ul>
+  </section>
+
+  <section class="search-bar">
+    <input type="text" id="kwInput" placeholder="输入关键词，如 gene family Ks plant" value="gene family Ks plant">
+    <select id="sortSelect">
+      <option value="pub+date">最新发表</option>
+      <option value="">相关度</option>
+    </select>
+    <button id="searchBtn" class="btn btn-primary">检索</button>
+  </section>
+
+  <div id="litStatus" class="status-msg" style="margin-top:12px;"></div>
+
+  <section id="paperList" class="paper-list"></section>
+</main>
+
+<footer class="site-footer">
+  <div class="container"><p>© 2026 生物信息数据分析平台 · 课程作业演示 · 文献数据来自 NCBI PubMed</p></div>
+</footer>
+
+<script src="../js/paper-tool.js"></script>
+</body>
+</html>

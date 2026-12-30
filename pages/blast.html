@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>序列比对与同源性分析 | 生物信息数据分析平台</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="../index.html">🌿 BioInfo Platform</a>
+    <nav class="nav">
+      <a href="../index.html">首页</a>
+      <a href="file-process.html">文件比对</a>
+      <a href="blast.html" class="active">序列比对</a>
+      <a href="literature.html">文献检索</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container page-main">
+  <section class="page-intro">
+    <h1>序列比对与同源性分析</h1>
+    <p>上传查询蛋白 FASTA 和参考库 FASTA，后端将自动执行 <code>makeblastdb</code> 建库，再运行 <code>blastp</code> 比对。结果以表格展示，包含相似度、E 值和得分。</p>
+  </section>
+
+  <section class="info-card">
+    <h2>📖 使用说明</h2>
+    <ul>
+      <li><strong>需要后端：</strong>本页面需配合 Flask 后端运行（<code>python backend/app.py</code>），且本机需安装 NCBI BLAST+。</li>
+      <li><strong>输入格式：</strong>蛋白 FASTA（.fasta/.fa/.faa），查询和参考库都必须包含至少一条蛋白序列。</li>
+      <li><strong>参数：</strong>E-value 控制显著性阈值，值越小越严格；word_size 影响灵敏度；max_target_seqs 限制每条的命中数。</li>
+      <li><strong>示例：</strong>可用两条相似蛋白序列测试（如人血红蛋白 α 链与 β 链）。</li>
+    </ul>
+  </section>
+
+  <section class="upload-grid">
+    <div class="upload-card">
+      <h2>查询序列（Query）</h2>
+      <input type="file" id="queryFile" accept=".fasta,.fa,.faa,.txt">
+    </div>
+    <div class="upload-card">
+      <h2>参考库（Subject）</h2>
+      <input type="file" id="subjectFile" accept=".fasta,.fa,.faa,.txt">
+    </div>
+  </section>
+
+  <section class="info-card" style="margin-top:20px;">
+    <h2>⚙️ 比对参数</h2>
+    <div class="param-grid">
+      <label>E-value
+        <select id="evalue">
+          <option value="1e-5">1e-5（默认）</option>
+          <option value="1e-10">1e-10（严格）</option>
+          <option value="1e-3">1e-3（宽松）</option>
+          <option value="1">1（最宽松）</option>
+        </select>
+      </label>
+      <label>Word size
+        <select id="wordSize">
+          <option value="3">3（默认）</option>
+          <option value="2">2（更灵敏）</option>
+        </select>
+      </label>
+      <label>Max target seqs
+        <select id="maxTargets">
+          <option value="50">50</option>
+          <option value="100">100</option>
+          <option value="200">200</option>
+        </select>
+      </label>
+      <label>低复杂度过滤
+        <select id="segFilter">
+          <option value="yes">开启（默认）</option>
+          <option value="no">关闭</option>
+        </select>
+      </label>
+    </div>
+  </section>
+
+  <div class="action-bar">
+    <button id="runBlastBtn" class="btn btn-primary">运行比对</button>
+    <span id="blastStatus" class="status-msg"></span>
+  </div>
+
+  <section id="blastSummary" class="info-card hidden">
+    <h2>📊 同源性汇总</h2>
+    <div class="stats-grid" style="grid-template-columns: repeat(4,1fr);">
+      <div class="stat"><span id="sumHits">0</span><small>总命中数</small></div>
+      <div class="stat"><span id="sumQueries">0</span><small>查询序列数</small></div>
+      <div class="stat"><span id="sumSubjects">0</span><small>参考序列数</small></div>
+      <div class="stat"><span id="sumBest">-</span><small>最佳 E 值</small></div>
+    </div>
+  </section>
+
+  <section id="blastResult" class="info-card hidden">
+    <h2>🔬 比对结果（最多显示 200 条）</h2>
+    <div class="table-wrap">
+      <table class="result-table">
+        <thead>
+          <tr>
+            <th>Query ID</th><th>Subject ID</th><th>相似度 %</th>
+            <th>比对长度</th><th>E-value</th><th>Bit score</th>
+          </tr>
+        </thead>
+        <tbody id="blastTbody"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container"><p>© 2026 生物信息数据分析平台 · 课程作业演示</p></div>
+</footer>
+
+<script src="../js/blast-tool.js"></script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>文件差异比对工具 | 生物信息数据分析平台</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="../index.html">🌿 BioInfo Platform</a>
+    <nav class="nav">
+      <a href="../index.html">首页</a>
+      <a href="file-process.html" class="active">文件比对</a>
+      <a href="blast.html">序列比对</a>
+      <a href="literature.html">文献检索</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container page-main">
+
+  <section class="page-intro">
+    <h1>通用文件差异比对工具</h1>
+    <p>上传两个同类型文本文件（FASTA、ID 列表、CSV/TSV、GFF/BED/VCF 等），自动识别结构，找出“仅 A 有 / 仅 B 有 / 两者共有”的差异，并支持导出结果。所有处理均在浏览器本地完成，文件不会上传服务器。</p>
+  </section>
+
+  <!-- 文件说明 -->
+  <section class="info-card">
+    <h2>📖 文件说明</h2>
+    <ul>
+      <li><strong>支持格式：</strong>FASTA（.fasta/.fa/.faa）、纯 ID 列表（每行一个）、CSV/TSV 表格、GFF/GTF、BED、VCF、普通 TXT。</li>
+      <li><strong>自动识别：</strong>以 <code>&gt;</code> 开头识别为 FASTA；含制表符/逗号识别为表格；每行单字段识别为 ID 列表；其余按行解析。</li>
+      <li><strong>比较键：</strong>FASTA 用序列 ID；表格默认用第一列，可手动切换列；ID 列表用整行首字段。</li>
+      <li><strong>大文件建议：</strong>单个文件建议不超过 50 MB，超大基因组请使用命令行工具。</li>
+      <li><strong>隐私：</strong>纯前端处理，数据不离开你的电脑。</li>
+    </ul>
+  </section>
+
+  <!-- 上传区 -->
+  <section class="upload-grid">
+    <div class="upload-card">
+      <h2>文件 A</h2>
+      <input type="file" id="fileA" accept=".fasta,.fa,.faa,.txt,.csv,.tsv,.gff,.gtf,.bed,.vcf">
+      <div class="file-meta" id="metaA">尚未选择文件</div>
+      <label class="field-label">比较键（表格类文件可选列）</label>
+      <select id="keyA" class="key-select" disabled><option>自动</option></select>
+    </div>
+
+    <div class="upload-card">
+      <h2>文件 B</h2>
+      <input type="file" id="fileB" accept=".fasta,.fa,.faa,.txt,.csv,.tsv,.gff,.gtf,.bed,.vcf">
+      <div class="file-meta" id="metaB">尚未选择文件</div>
+      <label class="field-label">比较键（表格类文件可选列）</label>
+      <select id="keyB" class="key-select" disabled><option>自动</option></select>
+    </div>
+  </section>
+
+  <div class="action-bar">
+    <button id="compareBtn" class="btn btn-primary" disabled>开始比对</button>
+    <button id="resetBtn" class="btn btn-ghost">重置</button>
+    <span id="statusMsg" class="status-msg"></span>
+  </div>
+
+  <!-- 结果统计 -->
+  <section id="summaryCard" class="info-card hidden">
+    <h2>📊 比对汇总</h2>
+    <div class="stats-grid">
+      <div class="stat"><span id="statTotalA">0</span><small>A 记录数</small></div>
+      <div class="stat"><span id="statTotalB">0</span><small>B 记录数</small></div>
+      <div class="stat"><span id="statOnlyA">0</span><small>仅 A 有</small></div>
+      <div class="stat"><span id="statOnlyB">0</span><small>仅 B 有</small></div>
+      <div class="stat"><span id="statBoth">0</span><small>两者共有</small></div>
+      <div class="stat"><span id="statDiffRate">0%</span><small>差异比例</small></div>
+    </div>
+  </section>
+
+  <!-- 结果三栏 -->
+  <section id="resultSection" class="result-grid hidden">
+    <div class="result-col">
+      <div class="result-head">
+        <h3>仅 A 有 <span class="count" id="countOnlyA">0</span></h3>
+        <button class="btn btn-small" data-export="onlyA">导出</button>
+      </div>
+      <textarea id="outOnlyA" readonly placeholder="结果将显示在这里"></textarea>
+    </div>
+    <div class="result-col">
+      <div class="result-head">
+        <h3>仅 B 有 <span class="count" id="countOnlyB">0</span></h3>
+        <button class="btn btn-small" data-export="onlyB">导出</button>
+      </div>
+      <textarea id="outOnlyB" readonly placeholder="结果将显示在这里"></textarea>
+    </div>
+    <div class="result-col">
+      <div class="result-head">
+        <h3>两者共有 <span class="count" id="countBoth">0</span></h3>
+        <button class="btn btn-small" data-export="both">导出</button>
+      </div>
+      <textarea id="outBoth" readonly placeholder="结果将显示在这里"></textarea>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>© 2026 生物信息数据分析平台 · 课程作业演示 · 数据本地处理</p>
+  </div>
+</footer>
+
+<script src="../js/file-tool.js"></script>
+</body>
+</html>
